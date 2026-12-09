@@ -353,10 +353,10 @@ void CMenuMain::VidInit( bool connected )
 		yoffset -= ygap;
 	}
 
-	multiPlayer.SetCoord( hoffset, yoffset );
+	loadouts.SetCoord( hoffset, yoffset );
 	yoffset -= ygap;
 
-	loadouts.SetCoord( hoffset, yoffset );
+	multiPlayer.SetCoord( hoffset, yoffset );
 	yoffset -= ygap;
 
 	bool single = gpGlobals->maxClients < 2;
