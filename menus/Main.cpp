@@ -71,6 +71,7 @@ private:
 	CMenuPicButton	saveRestore;
 	CMenuPicButton	worldMap;  // CZ:DS
 	CMenuPicButton	multiPlayer;
+	CMenuPicButton	loadouts;	// Tactical Force P15aq.2: opens the mod's loadout screen (menu_tfloadout, registered by the mod's menu code)
 	CMenuPicButton	customGame;
 	CMenuPicButton	previews;
 	CMenuPicButton	quit;
@@ -207,6 +208,10 @@ void CMenuMain::_Init( void )
 	multiPlayer.iFlags |= QMF_NOTIFY;
 	multiPlayer.onReleased = UI_MultiPlayer_Menu;
 
+	loadouts.SetNameAndStatus( "Loadouts", "Set up your profiles and weapon loadouts" );
+	loadouts.iFlags |= QMF_NOTIFY;
+	loadouts.onReleased.SetCommand( false, "menu_tfloadout\n" );
+
 	configuration.SetNameAndStatus( L( "GameUI_Options" ), L( "StringsList_193" ) );
 	configuration.SetPicture( PC_CONFIG );
 	configuration.iFlags |= QMF_NOTIFY;
@@ -306,6 +311,7 @@ void CMenuMain::_Init( void )
 		AddItem( saveRestore );
 
 	AddItem( multiPlayer );
+	AddItem( loadouts );
 
 	if ( bCustomGame )
 		AddItem( customGame );
@@ -346,6 +352,9 @@ void CMenuMain::VidInit( bool connected )
 		customGame.SetCoord( hoffset, yoffset );
 		yoffset -= ygap;
 	}
+
+	loadouts.SetCoord( hoffset, yoffset );
+	yoffset -= ygap;
 
 	multiPlayer.SetCoord( hoffset, yoffset );
 	yoffset -= ygap;
