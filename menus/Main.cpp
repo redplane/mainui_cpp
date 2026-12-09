@@ -210,8 +210,7 @@ void CMenuMain::_Init( void )
 
 	loadouts.SetNameAndStatus( "Loadouts", "Set up your profiles and weapon loadouts" );
 	loadouts.iFlags |= QMF_NOTIFY;
-	loadouts.onReleased.SetCommand( false, "menu_tfloadout
-" );
+	loadouts.onReleased.SetCommand( false, "menu_tfloadout\n" );
 
 	configuration.SetNameAndStatus( L( "GameUI_Options" ), L( "StringsList_193" ) );
 	configuration.SetPicture( PC_CONFIG );
