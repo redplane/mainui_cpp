@@ -1,0 +1,23 @@
+/*
+ModHooks.h - small generic hooks a mod's menu code can use without touching the stock screens
+Tactical Force P15ax.1. No mod names here: the fork still builds without any mod.
+
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+*/
+#pragma once
+
+namespace ModHooks
+{
+// A short line the main menu draws in the bottom-right corner, one line above the engine's own version line.
+// Copies at most 63 bytes into a zero-initialised static buffer (so static-init order does not matter); nullptr or "" draws nothing.
+void SetMainCornerText( const char *text );
+const char *MainCornerText();
+
+// A function the menu runs once at the end of UI_Init (engine functions are usable then). Optional; nullptr clears it.
+typedef void ( *InitCallback )( void );
+void SetInitCallback( InitCallback fn );
+void RunInitCallback();
+}
