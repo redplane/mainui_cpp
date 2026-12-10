@@ -30,6 +30,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "FontManager.h"
 #include "cursor_type.h"
 #include "utflib.h"
+#include "ModHooks.h"
 
 cvar_t		*ui_showmodels;
 cvar_t		*ui_show_window_stack;
@@ -1235,6 +1236,9 @@ void UI_Init( void )
 
 	// trying to load colors.lst
 	UI_ApplyCustomColors ();
+
+	// Tactical Force P15ax.1: the mod's own start-up hook (generic; nothing when the mod set none)
+	ModHooks::RunInitCallback();
 }
 
 /*

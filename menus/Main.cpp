@@ -30,6 +30,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "gameinfo.h"
 #include "AnimatedBanner.h"
 #include "MovieBanner.h"
+#include "ModHooks.h"
 
 #define ART_MINIMIZE_N	"gfx/shell/min_n"
 #define ART_MINIMIZE_F	"gfx/shell/min_f"
@@ -51,6 +52,7 @@ private:
 	void _Init() override;
 	void _VidInit( ) override;
 	void Think() override;
+	void Draw() override;
 
 	void VidInit(bool connected);
 
@@ -440,6 +442,27 @@ void CMenuMain::Think()
 	}
 
 	CMenuFramework::Think();
+}
+
+// Tactical Force P15ax.1: the mod's corner text (its own version), right-aligned at the engine's margin, one line above the engine's version line
+// (Con_DrawVersion: x = width - len * 1.05, y = height - lineHeight * 1.05, in the console font). Nothing when the mod set no text.
+void CMenuMain::Draw()
+{
+	CMenuFramework::Draw();
+
+	const char *corner = ModHooks::MainCornerText();
+	if( !corner[0] )
+		return;
+
+	int len = 0, h = 0;
+	EngFuncs::ConsoleStringLen( corner, &len, &h );
+	if( len <= 0 || h <= 0 )
+		return;
+
+	int r, g, b;
+	UnpackRGB( r, g, b, uiColorHelp );
+	EngFuncs::DrawSetTextColor( r, g, b, 255 );
+	EngFuncs::DrawConsoleString( (int)( ScreenWidth - len * 1.05f ), (int)( ScreenHeight - h * 1.05f * 2 ), corner );
 }
 
 ADD_MENU( menu_main, CMenuMain, UI_Main_Menu );
