@@ -205,7 +205,7 @@ void CMenuMain::_Init( void )
 	hazardCourse.onReleasedClActive = VoidCb( &CMenuMain::HazardCourseDialogCb );
 	hazardCourse.onReleased = VoidCb( &CMenuMain::HazardCourseCb );
 
-	multiPlayer.SetNameAndStatus( L( "GameUI_Multiplayer" ), L( "StringsList_198" ) );
+	multiPlayer.SetNameAndStatus( "Multiplayer", "Create a server or join one" );	// Tactical Force P15ax.2
 	multiPlayer.SetPicture( PC_MULTIPLAYER );
 	multiPlayer.iFlags |= QMF_NOTIFY;
 	multiPlayer.onReleased = UI_MultiPlayer_Menu;
@@ -293,32 +293,15 @@ void CMenuMain::_Init( void )
 
 	dialog.Link( this );
 
+	// Tactical Force P15ax.2: only Options, Multiplayer, Loadouts (until P15ax.4) and Quit, plus Resume Game and Disconnect in a game.
+	// Console, New Game, Training Room, Load / Save Game, Change game, Previews and the CZ:DS world map are not added at all,
+	// so neither the keyboard nor the mouse can reach them (their code stays here, unreachable).
 	AddItem( banner );
-	AddItem( console );
-	AddItem( disconnect );
 	AddItem( resumeGame );
-
-	if ( bShowNewGame )
-		AddItem( newGame );
-
-	if( UI_IsCZDS( ))
-		AddItem( worldMap );
-
-	if ( bShowHazardCourse )
-		AddItem( hazardCourse );
-
+	AddItem( disconnect );
 	AddItem( configuration );
-
-	if ( bShowSaveRestore )
-		AddItem( saveRestore );
-
 	AddItem( multiPlayer );
 	AddItem( loadouts );
-
-	if ( bCustomGame )
-		AddItem( customGame );
-
-	AddItem( previews );
 	AddItem( quit );
 	AddItem( minimizeBtn );
 	AddItem( quitButton );
@@ -343,17 +326,10 @@ void CMenuMain::VidInit( bool connected )
 	minimizeBtn.SetRect( uiStatic.width - 72, 13, 32, 32 );
 	quitButton.SetRect( uiStatic.width - 36, 13, 32, 32 );
 
-	previews.SetCoord( hoffset, previews_voffset );
+	// Tactical Force P15ax.2: Quit keeps its old place (the row below Previews), the list grows upward from it
 	quit.SetCoord( hoffset, previews_voffset + ygap );
 
-	// let's start calculating positions
-	int yoffset = previews_voffset - ygap;
-
-	if( bCustomGame )
-	{
-		customGame.SetCoord( hoffset, yoffset );
-		yoffset -= ygap;
-	}
+	int yoffset = previews_voffset;
 
 	loadouts.SetCoord( hoffset, yoffset );
 	yoffset -= ygap;
@@ -363,51 +339,21 @@ void CMenuMain::VidInit( bool connected )
 
 	bool single = gpGlobals->maxClients < 2;
 
-	if( bShowSaveRestore )
-	{
-		saveRestore.SetCoord( hoffset, yoffset );
-		yoffset -= ygap;
-	}
-
 	configuration.SetCoord( hoffset, yoffset );
 	yoffset -= ygap;
 
-	if( bShowHazardCourse )
-	{
-		hazardCourse.SetCoord( hoffset, yoffset );
-		yoffset -= ygap;
-	}
-
-	if( UI_IsCZDS( ))
-	{
-		worldMap.SetCoord( hoffset, yoffset );
-		yoffset -= ygap;
-	}
-
-	if( bShowNewGame )
-	{
-		newGame.SetCoord( hoffset, yoffset );
-		yoffset -= ygap;
-	}
-
 	if( connected )
 	{
-		resumeGame.SetCoord( hoffset, yoffset );
+		disconnect.SetCoord( hoffset, yoffset );
 		yoffset -= ygap;
 
-		if( !single )
-		{
-			disconnect.SetCoord( hoffset, yoffset );
-			yoffset -= ygap;
-		}
+		resumeGame.SetCoord( hoffset, yoffset );
+		yoffset -= ygap;
 	}
 
-	console.SetCoord( hoffset, yoffset );
-	yoffset -= ygap;
-
-	// now figure out what's visible
+	// now figure out what's visible (Disconnect whenever a game is running, single-player included)
 	resumeGame.SetVisibility( connected );
-	disconnect.SetVisibility( connected && !single );
+	disconnect.SetVisibility( connected );
 
 	if( connected && single )
 	{
@@ -430,17 +376,7 @@ void CMenuMain::_VidInit()
 
 void CMenuMain::Think()
 {
-	if( gpGlobals->developer )
-	{
-		if( !console.IsVisible( ))
-			console.Show();
-	}
-	else
-	{
-		if( console.IsVisible( ))
-			console.Hide();
-	}
-
+	// Tactical Force P15ax.2: the Console button is no longer on the screen (the ~ key still opens the console)
 	CMenuFramework::Think();
 }
 
