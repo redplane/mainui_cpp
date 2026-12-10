@@ -60,12 +60,14 @@ void CMenuMultiplayer::_Init( void )
 	banner.SetPicture( ART_BANNER );
 	AddItem( banner );
 
-	AddButton( L( "Internet game" ), L( "View list of a game internet servers and join the one of your choice" ), PC_INET_GAME, UI_InternetGames_Menu, QMF_NOTIFY );
-	// AddButton( L( "Spectate game" ), L( "Spectate internet games" ), PC_SPECTATE_GAMES, NoopCb, QMF_GRAYED | QMF_NOTIFY );
-	AddButton( L( "LAN game" ), L( "Set up the game on the local area network" ), PC_LAN_GAME, UI_LanGame_Menu, QMF_NOTIFY );
+	// Tactical Force P15ax.2: Create server and Join server run console commands the mod's menu code registers (menu_tfcreateserver, menu_tfjoinserver)
+	CMenuPicButton *createServer = AddButton( "Create server", "Start a server, visible on the LAN and the Internet", PC_LAN_GAME, CEventCallback(), QMF_NOTIFY );
+	createServer->onReleased.SetCommand( false, "menu_tfcreateserver\n" );
+	CMenuPicButton *joinServer = AddButton( "Join server", "Find a Tactical Force server and join it", PC_INET_GAME, CEventCallback(), QMF_NOTIFY );
+	joinServer->onReleased.SetCommand( false, "menu_tfjoinserver\n" );
 	AddButton( L( "GameUI_GameMenu_Customize" ), L( "Choose your player name, and select visual options for your character" ), PC_CUSTOMIZE, UI_PlayerSetup_Menu, QMF_NOTIFY );
 	AddButton( L( "Controls" ), L( "Change keyboard and mouse settings" ), PC_CONTROLS, UI_Controls_Menu, QMF_NOTIFY );
-	AddButton( L( "Done" ), L( "Go back to the Main menu" ), PC_DONE, VoidCb( &CMenuMultiplayer::Hide ), QMF_NOTIFY );
+	AddButton( L( "Done" ), "Go back to the main menu", PC_DONE, VoidCb( &CMenuMultiplayer::Hide ), QMF_NOTIFY );
 }
 
 ADD_MENU( menu_multiplayer, CMenuMultiplayer, UI_MultiPlayer_Menu );
