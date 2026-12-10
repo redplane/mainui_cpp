@@ -657,6 +657,8 @@ void UI_UpdateMenu( float flTime )
 	if( !uiStatic.initialized )
 		return;
 
+	ModHooks::RunFrameCallback();	// Tactical Force P15ax.4: the mod's per-frame hook (nothing when the mod set none)
+
 	if( UI_UpdateWindowInsets() )
 		UI_VidInit();
 

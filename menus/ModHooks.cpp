@@ -13,6 +13,7 @@ namespace ModHooks
 {
 static char s_cornerText[64];	// zero-initialised static storage
 static InitCallback s_initCallback;
+static InitCallback s_frameCallback;
 
 void SetMainCornerText( const char *text )
 {
@@ -31,6 +32,17 @@ const char *MainCornerText()
 void SetInitCallback( InitCallback fn )
 {
 	s_initCallback = fn;
+}
+
+void SetFrameCallback( InitCallback fn )
+{
+	s_frameCallback = fn;
+}
+
+void RunFrameCallback()
+{
+	if( s_frameCallback )
+		s_frameCallback();
 }
 
 void RunInitCallback()
