@@ -24,4 +24,11 @@ void RunInitCallback();
 // A function the menu runs every frame (UI_UpdateMenu), also while a game is running. Optional; nullptr clears it. A mod uses it for timed work (its test driver).
 void SetFrameCallback( InitCallback fn );
 void RunFrameCallback();
+
+// Where the engine's found servers go (UI_AddServerToList: LAN broadcast answers, master list answers, server info queries). When a sink is set the stock server browser gets
+// nothing and the sink gets every ( address, info string ); nullptr clears it. A mod's own server list uses it.
+struct netadr_s;
+typedef void ( *ServerListSink )( struct netadr_s adr, const char *info );
+void SetServerListSink( ServerListSink fn );
+ServerListSink GetServerListSink();
 }

@@ -29,6 +29,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "SpinControl.h"
 #include "StringArrayModel.h"
 #include "DropDown.h"
+#include "ModHooks.h"
 
 #define ART_BANNER_INET     "gfx/shell/head_inetgames"
 #define ART_BANNER_LAN      "gfx/shell/head_lan"
@@ -1689,6 +1690,13 @@ UI_AddServerToList
 */
 void UI_AddServerToList( netadr_t adr, const char *info )
 {
+	// Tactical Force P15ax.6: a mod's own server list takes every found server (generic hook, nothing when the mod set none)
+	if( ModHooks::ServerListSink sink = ModHooks::GetServerListSink( ))
+	{
+		sink( adr, info );
+		return;
+	}
+
 	if( !menu_internetgames )
 		return;
 

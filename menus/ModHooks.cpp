@@ -14,6 +14,7 @@ namespace ModHooks
 static char s_cornerText[64];	// zero-initialised static storage
 static InitCallback s_initCallback;
 static InitCallback s_frameCallback;
+static ServerListSink s_serverListSink;
 
 void SetMainCornerText( const char *text )
 {
@@ -43,6 +44,16 @@ void RunFrameCallback()
 {
 	if( s_frameCallback )
 		s_frameCallback();
+}
+
+void SetServerListSink( ServerListSink fn )
+{
+	s_serverListSink = fn;
+}
+
+ServerListSink GetServerListSink()
+{
+	return s_serverListSink;
 }
 
 void RunInitCallback()
