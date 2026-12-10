@@ -293,7 +293,7 @@ void CMenuMain::_Init( void )
 
 	dialog.Link( this );
 
-	// Tactical Force P15ax.2: only Options, Multiplayer, Loadouts (until P15ax.4) and Quit, plus Resume Game and Disconnect in a game.
+	// Tactical Force P15ax.2 / P15ax.4: only Options, Multiplayer and Quit (Loadouts moved into Multiplayer > Create server), plus Resume Game and Disconnect in a game.
 	// Console, New Game, Training Room, Load / Save Game, Change game, Previews and the CZ:DS world map are not added at all,
 	// so neither the keyboard nor the mouse can reach them (their code stays here, unreachable).
 	AddItem( banner );
@@ -301,7 +301,6 @@ void CMenuMain::_Init( void )
 	AddItem( disconnect );
 	AddItem( configuration );
 	AddItem( multiPlayer );
-	AddItem( loadouts );
 	AddItem( quit );
 	AddItem( minimizeBtn );
 	AddItem( quitButton );
@@ -330,9 +329,6 @@ void CMenuMain::VidInit( bool connected )
 	quit.SetCoord( hoffset, previews_voffset + ygap );
 
 	int yoffset = previews_voffset;
-
-	loadouts.SetCoord( hoffset, yoffset );
-	yoffset -= ygap;
 
 	multiPlayer.SetCoord( hoffset, yoffset );
 	yoffset -= ygap;

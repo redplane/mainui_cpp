@@ -20,4 +20,8 @@ const char *MainCornerText();
 typedef void ( *InitCallback )( void );
 void SetInitCallback( InitCallback fn );
 void RunInitCallback();
+
+// A function the menu runs every frame (UI_UpdateMenu), also while a game is running. Optional; nullptr clears it. A mod uses it for timed work (its test driver).
+void SetFrameCallback( InitCallback fn );
+void RunFrameCallback();
 }
